@@ -440,7 +440,8 @@ delayTime:1000
   if (window.__mnavInit) return;
   window.__mnavInit = true;
   try {
-    if (/^\/anli\/(index\.html)?$/i.test(location.pathname)) document.body.classList.add('m-case-list');
+    var lp = location.pathname;
+    if (/^\/(anli|news)\/(index\.html)?$/i.test(lp) || /^\/news\/(cjwt|gsxw|hydt)\/(index\.html)?$/i.test(lp)) document.body.classList.add('m-case-list');
   } catch (e) {}
 
   var MQ = '(max-width: 760px)';

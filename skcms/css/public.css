@@ -1805,6 +1805,9 @@ p.tex { width: auto !important; max-width: 100% !important; }
 .m-navbar .m-nav-btn { -webkit-tap-highlight-color: transparent; }
 .m-nav-panel { position: absolute !important; top: calc(100% + 14px) !important; right: 0 !important; left: auto !important; width: calc(100vw - 20px) !important; max-width: 420px !important; margin: 0 !important; border-radius: 16px !important; }
 body.m-case-list .hot-cp .bd ul.picList li:nth-child(n+3),
-body.m-case-list .picScroll-left1 .bd ul.picList li:nth-child(n+3) { display: flex !important; }}
+body.m-case-list .picScroll-left1 .bd ul.picList li:nth-child(n+3),
+body.m-case-list .picScroll-left .bd ul.picList li:nth-child(n+3),
+body.m-case-list .hot-cp ul.picList li:nth-child(n+3),
+body.m-case-list .picScroll-left1 ul.picList li:nth-child(n+3) { display: flex !important; }}
 
 /*MOBILE-LAYER-E*/
