@@ -1808,6 +1808,9 @@ body.m-case-list .hot-cp .bd ul.picList li:nth-child(n+3),
 body.m-case-list .picScroll-left1 .bd ul.picList li:nth-child(n+3),
 body.m-case-list .picScroll-left .bd ul.picList li:nth-child(n+3),
 body.m-case-list .hot-cp ul.picList li:nth-child(n+3),
-body.m-case-list .picScroll-left1 ul.picList li:nth-child(n+3) { display: flex !important; }}
+body.m-case-list .picScroll-left1 ul.picList li:nth-child(n+3) { display: flex !important; }/* M5 补丁10：常见问题页“在线咨询/或致电”一行错版 */
+.skt-question-text .tel { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px 10px; white-space: nowrap; font-size: 13px !important; line-height: 1.6; }
+.skt-question-text .tel .kf { margin: 0 !important; font-size: 13px !important; height: 34px !important; line-height: 34px !important; padding: 0 18px !important; border-radius: 17px !important; white-space: nowrap; }
+.skt-question-text .tel { color: #5b6675 !important; }}
 
 /*MOBILE-LAYER-E*/
