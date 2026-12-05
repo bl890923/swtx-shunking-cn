@@ -560,3 +560,48 @@ delayTime:1000
   }
   window.addEventListener('scroll', onScroll, { passive: true });
 })();
+/* 手机端底部新闻中心：三栏改 TAB 切换 */
+(function () {
+  if (window.__mTabInit) return;
+  window.__mTabInit = true;
+  var MQ = '(max-width: 760px)';
+  function build() {
+    var bt2 = document.querySelector('.bottom .bt2');
+    if (!bt2 || bt2.querySelector('.m-tabs')) return;
+    var boxes = [].slice.call(bt2.querySelectorAll('.box1, .box2, .box3'));
+    if (boxes.length < 2) return;
+    var bar = document.createElement('div');
+    bar.className = 'm-tabs';
+    boxes.forEach(function (b, i) {
+      var t = b.querySelector('.top');
+      var name = t ? t.textContent.trim() : ('栏目' + (i + 1));
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = name;
+      btn.className = i === 0 ? 'on' : '';
+      if (i === 0) b.classList.add('on');
+      btn.addEventListener('click', function () {
+        boxes.forEach(function (x, j) { x.classList.toggle('on', j === i); });
+        var bs = bar.querySelectorAll('button');
+        for (var k = 0; k < bs.length; k++) bs[k].className = k === i ? 'on' : '';
+      });
+      bar.appendChild(btn);
+    });
+    bt2.classList.add('m-tabbed');
+    bt2.insertBefore(bar, bt2.firstChild);
+  }
+  function destroy() {
+    var bt2 = document.querySelector('.bottom .bt2');
+    if (!bt2) return;
+    var bar = bt2.querySelector('.m-tabs');
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+    var boxes = bt2.querySelectorAll('.box1, .box2, .box3');
+    for (var i = 0; i < boxes.length; i++) boxes[i].classList.remove('on');
+    bt2.classList.remove('m-tabbed');
+  }
+  function sync() { if (window.matchMedia(MQ).matches) build(); else destroy(); }
+  sync();
+  var mq = window.matchMedia(MQ);
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+  else if (mq.addListener) mq.addListener(sync);
+})();
